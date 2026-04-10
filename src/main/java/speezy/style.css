@@ -1,0 +1,131 @@
+/* =========================
+   GLOBAL
+========================= */
+
+.root {
+    -fx-background-color: #181614;
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+.label {
+    -fx-text-fill: #F5F3F0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button {
+    -fx-background-color: #2A2723;
+    -fx-text-fill: #F5F3F0;
+    -fx-background-radius: 14;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #35312C;
+}
+
+/* Accent buttons */
+.button:default {
+    -fx-background-color: #E07A9E;
+    -fx-text-fill: white;
+}
+
+.button:default:hover {
+    -fx-background-color: #F29CB7;
+}
+
+/* =========================
+   LIST VIEW
+========================= */
+
+.list-view {
+    -fx-background-color: #22201D;
+    -fx-control-inner-background: #22201D;
+    -fx-padding: 6;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F5F3F0;
+    -fx-padding: 10;
+}
+
+.list-cell:hover {
+    -fx-background-color: #2A2723;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #E07A9E;
+    -fx-text-fill: white;
+}
+
+/* =========================
+   TEXT FIELDS
+========================= */
+
+.text-field {
+    -fx-background-color: #2A2723;
+    -fx-text-fill: #F5F3F0;
+    -fx-background-radius: 12;
+    -fx-padding: 8;
+    -fx-prompt-text-fill: #8E8781;
+}
+
+.text-field:focused {
+    -fx-border-color: #E07A9E;
+    -fx-border-radius: 12;
+}
+
+/* =========================
+   TABS
+========================= */
+
+.tab-pane {
+    -fx-background-color: #181614;
+}
+
+.tab {
+    -fx-background-color: #22201D;
+    -fx-text-base-color: #F5F3F0;
+}
+
+.tab:selected {
+    -fx-background-color: #2A2723;
+    -fx-border-color: #E07A9E;
+    -fx-border-width: 0 0 2 0;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.hbox {
+    -fx-background-color: #181614;
+}
+
+/* =========================
+   LABEL SPECIALS
+========================= */
+
+#currentUserLabel {
+    -fx-text-fill: #F29CB7;
+    -fx-font-weight: bold;
+}
+
+#totalDurationLabel {
+    -fx-text-fill: #C2BBB5;
+}
+
+/* Feedback */
+#searchFeedbackLabel,
+#libraryFeedbackLabel {
+    -fx-text-fill: #E57373;
+}
+
+/* Success class (set from controller) */
+.success {
+    -fx-text-fill: #A3BE8C;
+}

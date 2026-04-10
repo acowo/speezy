@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<VBox spacing="10" style="-fx-padding: 20;"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="speezy.controller.AppController">
+
+    <!-- Header -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <Label text="Speezy"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="currentUserLabel" text="Not logged in"/>
+        <Button text="Logout" onAction="#handleLogout"/>
+
+    </HBox>
+
+    <!-- Main content -->
+    <TabPane tabClosingPolicy="UNAVAILABLE">
+
+        <tabs>
+            <Tab text="Library">
+                <content>
+                    <VBox spacing="10" style="-fx-padding: 10;">
+
+                        <!-- Controls -->
+                        <HBox spacing="10">
+                            <Button text="Sort by Title" onAction="#handleSortTitle"/>
+                            <Button text="Sort by Artist" onAction="#handleSortArtist"/>
+                            <Button text="Save Library" onAction="#handleSave"/>
+                        </HBox>
+
+                        <Label fx:id="libraryFeedbackLabel"
+                            text=""
+                            style="-fx-text-fill: red;"/>
+
+                        <!-- Total duration -->
+                        <Label fx:id="totalDurationLabel" text="Total duration: 0:00"/>
+
+                        <!-- List -->
+                        <ListView fx:id="libraryList" VBox.vgrow="ALWAYS"/>
+
+                    </VBox>
+                </content>
+            </Tab>
+
+            <Tab text="Search">
+                <content>
+                    <VBox spacing="10">
+
+                        <TextField fx:id="artistSearchBar"
+                                   promptText="Search artist"/>
+
+                        <TextField fx:id="titleSearchBar"
+                                   promptText="Search title"/>
+                        
+                        <Label fx:id="searchFeedbackLabel"
+                                    text=""
+                                    style="-fx-text-fill: red;"/>
+
+                        <Button text="Search" onAction="#handleSearch"/>
+
+
+                        <ListView fx:id="searchResults"
+                                  VBox.vgrow="ALWAYS"/>
+
+                    </VBox>
+                </content>
+            </Tab>
+
+        </tabs>
+
+    </TabPane>
+
+</VBox>

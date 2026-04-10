@@ -4,14 +4,21 @@
     <modelVersion>4.0.0</modelVersion>
  
     <groupId>TDT4100_project</groupId>
-    <artifactId>tdt4100_v2024_prosjekt_boilerplate</artifactId>
+    <artifactId>Speezy</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
  
-    <name>tdt4100_v2024_prosjekt_boilerplate</name>
+    <name>Speezy</name>
 	
 
    <dependencies>
+
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>2.13.2</version>
+		</dependency>
+
 
         <dependency>
             <groupId>org.openjfx</groupId>

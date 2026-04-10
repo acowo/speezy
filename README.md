@@ -1,86 +1,58 @@
-# Skjelettprosjekt for TDT4100 prosjekt V2026
+# Speezy
 
-Dette repoet er et skjelettprosjekt for TDT4100 prosjektet våren 2026.
+## Prosjektbeskrivelse
 
-Vi har opprettet et eksempelprosjekt her, som er ment for at dere skal kunne komme raskt i gang med deres eget prosjekt.
+Speezy er en musikkbibliotek-app som lar brukeren søke etter musikk via MusicBrainz sitt åpne API og lagre låter lokalt i et personlig bibliotek. Appen støtter innlogging med brukernavn, slik at hver bruker får sitt eget separate bibliotek som lagres i en fil på maskinen. Dette gjør at data bevares mellom økter uten behov for ekstern database.
 
-## TL;DR
+Brukeren kan søke etter låter ved å filtrere på artist og/eller tittel, og resultatene vises i en liste der hver sang kan legges til eller fjernes fra biblioteket med ett klikk. Biblioteket er implementert med JavaFX ObservableList, som gjør at brukergrensesnittet oppdateres dynamisk når endringer skjer.
 
-Lag en ny mappe i `src/main/java/` som er deres prosjekt. Opprett en startfil for appen, slik som [ExampleProjectApp.java](src/main/java/exampleproject/ExampleProjectApp.java) og en kontroller som [ExampleProjectController.java](src/main/java/exampleproject/ExampleProjectController.java) i denne nye mappen. Lag så en mappe i `src/main/resources/` med samme navn som prosjektet deres og et view som [App.fxml](src/main/resources/exampleproject/App.fxml) i denne nye mappen.
+Appen tilbyr også grunnleggende funksjonalitet for sortering av biblioteket etter tittel eller artist, samt beregning av total avspillingstid for alle lagrede låter. I tillegg finnes lagremekanismen som gir brukeren kontroll over når endringer bevares.
 
-**Eventuelt**: Endre navn på filer og mapper fra "ExampleProject" til deres prosjektnavn.
+## Diagram
 
-## Litt rask info
+[![](https://img.plantuml.biz/plantuml/svg/TLJ1Kjim4BthAtPoSWw4UwS6JA0G9ZGP7EYbbusyJJGLaf5aTzB_wArVrozXPKWdZiN5dj6-ztRVFjaNFg0BpRCM0cMm3XuzEI5gFbHIrMW257KzjIOugpMN3YltZLVoqg4olqjohPBKAuyEwb0iPoD07zyzq5oj7RhTFHhS7CcNrcocf7NlSB7c0LjSQveh7uJ8SoYlYuVfBNoPBxv1dWiHBS39MNzm-0Ha0ZaFdj39BRmqv7RVZTHA_lGmAhlJaUYJM6LeagNUD1v8MbSfi_5PfpOM8e6EaondJBfThPPmSxs2KxSdddUyV3APY8Wv-QZVNRdu2evyROsdT9U4uRYXpt6BPsBegx_8pbCejCwuIwE37uiZmA11GlCnsgoKhpNku5q8bEa6ULBqgukhkBe2jdCp36mVE8kynxBbFOVJVt__W9BMYFy01lSl3bEmgc8zy_pW98xgAGPB1jwXVwES9oY39N6JVOF4VWuCD7M5WK1pYGnVkzxi0zmiq7EM7Bh4bkOMAuPcjWxA6jHZy7oQmYSkGPm0v1RDXYgWbZ-23t9pz8CZspAXquIs2-o2JCM_XrS0)](https://editor.plantuml.com/uml/TLJ1Kjim4BthAtPoSWw4UwS6JA0G9ZGP7EYbbusyJJGLaf5aTzB_wArVrozXPKWdZiN5dj6-ztRVFjaNFg0BpRCM0cMm3XuzEI5gFbHIrMW257KzjIOugpMN3YltZLVoqg4olqjohPBKAuyEwb0iPoD07zyzq5oj7RhTFHhS7CcNrcocf7NlSB7c0LjSQveh7uJ8SoYlYuVfBNoPBxv1dWiHBS39MNzm-0Ha0ZaFdj39BRmqv7RVZTHA_lGmAhlJaUYJM6LeagNUD1v8MbSfi_5PfpOM8e6EaondJBfThPPmSxs2KxSdddUyV3APY8Wv-QZVNRdu2evyROsdT9U4uRYXpt6BPsBegx_8pbCejCwuIwE37uiZmA11GlCnsgoKhpNku5q8bEa6ULBqgukhkBe2jdCp36mVE8kynxBbFOVJVt__W9BMYFy01lSl3bEmgc8zy_pW98xgAGPB1jwXVwES9oY39N6JVOF4VWuCD7M5WK1pYGnVkzxi0zmiq7EM7Bh4bkOMAuPcjWxA6jHZy7oQmYSkGPm0v1RDXYgWbZ-23t9pz8CZspAXquIs2-o2JCM_XrS0)
 
-Allerede nå er det mulig å kjøre filen [ExampleProjectApp.java](src/main/java/exampleproject/ExampleProjectApp.java) i VS Code for å få opp en liten kalkulator-app.
+## Spørsmål
+1. Pensum i prosjektet
 
-Denne filen er "startfilen" til applikasjonen. Her settes tittel på appen, hvilken FXML-fil som skal brukes, og den er ansvarlig for å starte selve applikasjonen:
+Flere deler av pensum er tydelig representert i koden. Først og fremst brukes innkapsling gjennom klasser som Song, LibraryManager og UserManager, hvor data holdes private og eksponeres via metoder. Dette sikrer kontrollert tilgang til tilstand og reduserer kobling mellom komponenter.
 
-```java
-primaryStage.setTitle("Example App"); // Setter tittel på vinduet
-primaryStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("App.fxml")))); // Sier at appen skal bruke "App.fxml"
-primaryStage.show(); // Viser vinduet
-```
+Videre brukes delegering aktivt. For eksempel delegerer AppController ansvar for søk til MusicBrainzService, og lagring til SaveLoad. Dette følger god praksis ved å holde controlleren relativt tynn og flytte ansvar til spesialiserte klasser.
 
-Kontrolleren til applikasjonen er [ExampleProjectController.java](src/main/java/exampleproject/ExampleProjectController.java). Denne filen er "bindeleddet" mellom FXML-filen(e) og klassen(e) som skal brukes i applikasjonen. I dette eksempelprosjektet har den to metoder: `initCalculator` og `handleButtonClick`. I tillegg har den noen felter som er annotert med `@FXML`. Dette viser at de tilhører [FXML-filen](src/main/resources/exampleproject/App.fxml) vår. Her er navnet på variablene viktige. F.eks er `private Label result` på linje 12 bundet til `Label`-feltet på linje 15 i [FXML-filen](src/main/resources/exampleproject/App.fxml), siden denne har en `fx:id="result"` og variabelen vår heter `result`:
+Prosjektet bruker også observer pattern gjennom ObservableList i LibraryManager. Dette gjør at brukergrensesnittet automatisk oppdateres når biblioteket endres, uten eksplisitte kall til refresh. Dette er særlig synlig i koblingen mellom LibraryManager og ListView i JavaFX.
 
-```java
-@FXML
-private Label result; // Fra ExampleProjectApp.java
+I tillegg er det brukt filhåndtering (Save/Load) for persistens, samt API-integrasjon via HTTP i MusicBrainzService, hvor JSON-responser parses med Gson. Dette viser anvendelse av eksterne biblioteker og serialisering/deserialisering, som også er en del av pensum.
 
-<Label fx:id="result" layoutX="257.0" layoutY="244.0" /> // Fra App.fxml
-```
+Selv om arv ikke er sentralt i domenelogikken, brukes JavaFX sin klassehierarki indirekte gjennom ListCell i SongCell, som overstyrer updateItem() for å tilpasse UI-rendering.
 
-Noe liknende skjer med metoden `handleButtonClick`, som også er annotert med `@FXML`. Dette gjøres slik at vi "får tak i" denne metoden fra [FXML-filen](src/main/resources/exampleproject/App.fxml). `Button`-feltet i [FXML-filen](src/main/resources/exampleproject/App.fxml) har en `onAction="#handleButtonClick"`, som vil si at metoden `handleButtonClick`, som er annotert med `@FXML`, blir kjørt når vi trykker på knappen:
+2. Pensum som ikke er fullt utnyttet
 
-```xml
-<Button layoutX="271.0" layoutY="188.0" mnemonicParsing="false" onAction="#handleButtonClick" text="Kalkuler" /> <!-- Fra App.fxml -->
-```
+Noen deler av pensum er ikke eksplisitt utnyttet i prosjektet. For eksempel kunne arv og polymorfisme vært brukt mer aktivt i domenemodellen, for eksempel ved å ha ulike typer media (Song, Podcast, LiveRecording) som arver fra en felles abstrakt klasse AudioItem.
 
-Det som gjør at [kontrolleren](src/main/java/exampleproject/ExampleProjectController.java) og [FXML-filen](src/main/resources/exampleproject/App.fxml) er koblet sammen er attributten `fx:controller='exampleproject.ExampleProjectController'` på det aller ytterste elementet i [FXML-filen](src/main/resources/exampleproject/App.fxml).
+Videre kunne interfaces vært brukt for å definere kontrakter som SearchService eller Persistable, noe som ville gjort systemet mer fleksibelt og testbart.
 
-```xml
-<AnchorPane fx:id="background" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="exampleproject.ExampleProjectController"> <!-- Fra App.fxml -->
-```
+Et annet uutnyttet område er design patterns som Factory eller Strategy. For eksempel kunne søkelogikken i MusicBrainzService vært implementert som ulike strategier for forskjellige API-typer eller søkefilter.
 
-Så, når vi trykker på knappen i appen blir som sagt metoden `handleButtonClick` kjørt. Det som skjer inne i denne metoden er først at vi oppretter en ny [kalkulator](src/main/java/exampleproject/Calculator.java). Ved opprettelse av en kalkulator trenger vi en `operator`. Denne henter vi ut fra hva en bruker av appen har skrevet inn i `TextField`-feltet med `fx:id="operator"`. Siden vi allerede har opprettet en variabel `private TextField operator`, som er annotert med `@FXML`, er denne allerede linket til dette `TextField`-feltet, og vi kan hente ut teksten som er skrevet inn med `operator.getText()`.
+3. MVC-prinsippet i koden
 
-```java
-initCalculator(operator.getText()); // Kaller på initCalculator som oppretter en ny kalkulator. Operator.getText() henter ut teksten som er skrevet inn i `operator`-feltet.
-```
+Prosjektet følger MVC-prinsippet delvis. Song, LibraryManager, User og SaveLoad fungerer som Model, hvor all data og forretningslogikk er samlet. AppController og LoginController fungerer som Controller, og håndterer brukerinput og koordinerer mellom modell og visning.
 
-Det samme gjelder nedover i metoden; vi henter ut verdier fra `firstNumber` og `secondNumber`. Det som er verdt å merke seg her er at de blir hentet ut som `String`s, men kalkulatoren vår krever `int`s. Derfor gjør vi de også om til integers. Her bør man og være litt forsiktige, da det ikke er gitt at brukere skriver inn gyldige tall. Derfor har vi wrappet dette inn i en `try/catch`, som sier ifra dersom tallet er ugyldig.
+App.fxml og Login.fxml representerer View, som kun beskriver UI-struktur uten forretningslogikk. Dette gir en relativt god separasjon mellom lagene.
 
-I tillegg til alt dette er det laget en liten [eksempel-testfil](src/test/java/exampleproject/CalculatorTest.java). Ingenting spennende som skjer her - det er en test for konstruktøren til [kalkulator-klassen vår](src/main/java/exampleproject/Calculator.java), samt en test for metoden `calculate` som den har. Alle tester dere skriver til klassene deres legges altså inn i mappen `src/test/java/<deres_prosjekt>/`.
+Likevel finnes det svakheter. For eksempel inneholder SongCell noe logikk for å endre modell (legge til/fjerne sanger fra biblioteket). Dette bryter noe med streng MVC, siden view-komponenten direkte manipulerer modellen. I en mer strikt arkitektur kunne denne logikken vært flyttet til controller eller en egen service.
 
-## For å komme i gang med deres eget prosjekt
+I tillegg er AppController fortsatt relativt “tykk”, siden den håndterer både UI-logikk, feilhåndtering og koordinering mellom flere tjenester.
 
-1. Lag et eget repo (repository) via templaten på [GitHub](https://git.ntnu.no/tdt4100/prosjekt-base/). En mer detaljert oppskrift på dette finner dere på Blackboard under Prosjekt->FAQ.
-2. Inviter gruppemedlemmene dine til dette repoet, og gi de minst en `Developer`-rolle (helst `Maintain`, men `Admin` funker også). Dette kan gjøres under Settings->Collaborators and teams->Add people.
-3. Klon prosjektet et sted på maskinen deres.
-4. Lag en ny mappe i `src/main/java/` som er deres prosjekt.
-5. Opprett en startfil for appen deres, slik som [ExampleProjectApp.java](src/main/java/exampleproject/ExampleProjectApp.java) og en kontroller som [ExampleProjectController.java](src/main/java/exampleproject/ExampleProjectController.java) i deres nye prosjektmappe.
-6. Opprett en ny mappe i `src/main/resources/` som er deres prosjekt.
-7. Opprett en FXML-fil, slik som [App.fxml](src/main/resources/exampleproject/App.fxml) i deres nye prosjektmappe i `src/main/resources/`.
-8. **HUSK** å legge inn `fx:controller='<deres_prosjekt>.<deres_kontroller>'` på det aller ytterste elementet i den nye FXML-filen deres, ellers vil ikke appen starte.
+4. Testing og teststrategi
 
-**Eventuelt**: Endre navn på filer og mapper fra "ExampleProject" til deres prosjektnavn.
+Testingen i prosjektet har fokusert på kjernefunksjonalitet i modellen, spesielt LibraryManager og Song. Dette inkluderer tester for å legge til og fjerne sanger, unngå duplikater, sortering og beregning av total varighet. Disse delene er valgt fordi de representerer forretningslogikk som er kritisk for applikasjonens korrekthet.
 
-## Reminder av nøkkelpunkter
+Videre er persistens testet gjennom SaveLoad, hvor vi verifiserer at data faktisk lagres og lastes korrekt fra fil. Dette er viktig fordi brukeren forventer at biblioteket er stabilt mellom økter.
 
-| Nøkkelpunkt                              | Beskrivelse                             |
-| ---------------------------------------- | --------------------------------------- |
-| Innleveringsfrist                        | 10. april                               |
-| Demonstrasjonsfrist hos læringsassistent | 17. april                               |
-| Gruppestørrelse                          | 1 eller 2 personer                      |
+UI-laget og API-integrasjon er i mindre grad testet automatisk. Dette skyldes at JavaFX og eksterne API-kall er vanskeligere å teste enhetlig uten mock-rammeverk. I stedet er disse delene testet manuelt gjennom bruk av applikasjonen.
 
-### Anbefalte perioder å jobbe med prosjektet
+Teststrategien har derfor prioritert deterministisk logikk i modellen fremfor UI og nettverkskall. Dette gir høy testdekning på de mest kritiske og stabile delene av systemet, samtidig som mer dynamiske komponenter håndteres gjennom integrasjonstesting.
 
-| Uke   | Fra  | Til  | Beskrivelse                                 |
-| ----- | ---- | ---- | ------------------------------------------- |
-| 12    | 16/3 | 20/3 | Grunnklasser og brukergrensesnitt           |
-| 13    | 23/3 |  27/3 | Lagring og filhåndtering                   |
-| 14    | 30/3 |  3/4 | Chille og grille på påskeferie!            |
-| 15    |  6/4 | 10/4 | Fullføre appen med tilhørende dokumentasjon |
 
-**_LYKKE TIL_**
+## KI-bruk
+Kunstig intelligens har vært brukt i prosjektet. Jeg har brukt ChatGPT og gitt tilgang til kodebasen for å forbedre kvaliteten og riktigheten på svarene jeg får. ChatGPT har ikke blitt brukt til å generere fullstendige kodesnutter, men heller for å feilsøke og spille inn til arkitekturrelaterte idéer, som MVC-adherence og hvordan de forskjellige managere skulle kontrollere hverandre og klassene. I hovedsak var bruken av KI tidsbesparende, og informasjonen som ligger ellers på nettet *hadde* vært tilstrekkelig, men det å ha en samtalepartner som har den fulle konteksten av kodebasen gir svar som kan påpeke ting man ikke tenker over med tunnelsynet av å jobbe alene. Jeg brukte kun ChatGPTs modeller, mest av praktiske hensyn, pluss at svarene er tilstrekkelige. Jeg har også brukt andre modeller tidligere, som f.eks. Googles Gemini, og erfart at til programmeringsrelaterte spørsmål fungerer ChatGPT bedre. Jeg har ikke enda eksperimentert med IDE-integrerte LLMer, dog det virker som det ville vært enda mer effektivt enn web-ChatGPT. 

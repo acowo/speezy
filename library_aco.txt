@@ -1,0 +1,6 @@
+Grenade;204000;Bruno Mars
+meow meow meow meow meow;379000;Flatsound
+Rubber Band;131000;Jackal Queenston
+Want to Love (just raw);82000;Aloboi
+Want to Love (just slowed raw loop);36479;Aloboi
+Risk It All;211000;Bruno Mars
