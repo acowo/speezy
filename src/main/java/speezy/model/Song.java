@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-public class Song {
+public class Song implements Comparable<Song>{
     private String title;
     private long durationMs;
     private List<String> artists;
@@ -62,5 +62,10 @@ public class Song {
     }
     public String toFileString() {
         return title + ";" + durationMs + ";" + String.join(",", artists);
+    }
+
+    @Override
+    public int compareTo(Song other){
+        return this.title.compareToIgnoreCase(other.title);
     }
 }

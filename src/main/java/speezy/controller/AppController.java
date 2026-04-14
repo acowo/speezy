@@ -32,18 +32,10 @@ public class AppController {
     private UserManager userManager;
     private MusicBrainzService musicService = new MusicBrainzService();
 
-    /**
-     * Called automatically by JavaFX.
-     * We keep this EMPTY to avoid initializing before login.
-     */
     @FXML
     public void initialize() {
-        // Intentionally empty
     }
 
-    /**
-     * Called from LoginController after successful login.
-     */
     public void init(UserManager userManager, LibraryManager libraryManager) {
         this.userManager = userManager;
         this.libraryManager = libraryManager;
@@ -63,9 +55,6 @@ public class AppController {
         );
     }
 
-    /**
-     * Sets up bindings between model and UI.
-     */
     private void setupUI() {
 
         searchResults.setItems(searchList);
@@ -122,9 +111,6 @@ public class AppController {
         alert.showAndWait();
     }
 
-    /**
-     * Handles search button click.
-    */
     @FXML
     private void handleSearch() {
 

@@ -45,8 +45,7 @@ public class LibraryManager {
         }
     }
     public void sortByTitle() {
-    FXCollections.sort(library,
-            (a, b) -> a.getTitle().compareToIgnoreCase(b.getTitle()));
+    FXCollections.sort(library);
     }
 
     public void sortByArtist() {
