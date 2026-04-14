@@ -25,17 +25,17 @@ I tillegg er det brukt filhåndtering (Save/Load) for persistens, samt API-integ
 
 Selv om arv ikke er sentralt i domenelogikken, brukes JavaFX sin klassehierarki indirekte gjennom ListCell i SongCell, som overstyrer updateItem() for å tilpasse UI-rendering.
 
+Interfaces er også brukt gjennom Comparable for å sortere etter sangtitler.
+
 2. Pensum som ikke er fullt utnyttet
 
 Noen deler av pensum er ikke eksplisitt utnyttet i prosjektet. For eksempel kunne arv og polymorfisme vært brukt mer aktivt i domenemodellen, for eksempel ved å ha ulike typer media (Song, Podcast, LiveRecording) som arver fra en felles abstrakt klasse AudioItem.
-
-Videre kunne interfaces vært brukt for å definere kontrakter som SearchService eller Persistable, noe som ville gjort systemet mer fleksibelt og testbart.
 
 Et annet uutnyttet område er design patterns som Factory eller Strategy. For eksempel kunne søkelogikken i MusicBrainzService vært implementert som ulike strategier for forskjellige API-typer eller søkefilter.
 
 3. MVC-prinsippet i koden
 
-Prosjektet følger MVC-prinsippet delvis. Song, LibraryManager, User og SaveLoad fungerer som Model, hvor all data og forretningslogikk er samlet. AppController og LoginController fungerer som Controller, og håndterer brukerinput og koordinerer mellom modell og visning.
+Prosjektet følger MVC-prinsippet. Song, LibraryManager, User og SaveLoad fungerer som Model, hvor all data og forretningslogikk er samlet. AppController og LoginController fungerer som Controller, og håndterer brukerinput og koordinerer mellom modell og visning.
 
 App.fxml og Login.fxml representerer View, som kun beskriver UI-struktur uten forretningslogikk. Dette gir en relativt god separasjon mellom lagene.
 
