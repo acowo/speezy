@@ -1,35 +1,3 @@
-// package speezy.api;
-
-// import java.net.URI;
-// import java.net.http.*;
-// import java.net.http.HttpResponse.BodyHandlers;
-
-// public class MusicBrainzService {
-
-//     private static final String BASE_URL = "https://musicbrainz.org/ws/2/";
-//     private final HttpClient client;
-
-//     public MusicBrainzService() {
-//         this.client = HttpClient.newHttpClient();
-//     }
-
-//     public String searchRecording(String query) throws Exception {
-//         String url = BASE_URL + "recording/?query=" + query + "&limit=30&offset=0&fmt=json";
-
-
-//         HttpRequest request = HttpRequest.newBuilder()
-//                 .uri(URI.create(url))
-//                 .header("User-Agent", "SpeezyApp/1.0 (dimension.swapper@gmail.com)")
-//                 .GET()
-//                 .build();
-
-//         HttpResponse<String> response =
-//                 client.send(request, BodyHandlers.ofString());
-
-//         return response.body();
-//     }
-// }
-
 package speezy.api;
 
 import speezy.model.Song;
@@ -76,7 +44,6 @@ public class MusicBrainzService {
             return Collections.emptyList();
         }
 
-        // Remove duplicates by title (case-insensitive)
         Map<String, Song> uniqueSongs = new LinkedHashMap<>();
 
         for (Recording rec : response.recordings) {
